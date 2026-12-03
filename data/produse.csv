@@ -1,0 +1,46 @@
+id;nume;categorie;subcategorie;tag;descriere_scurta;link_afiliat;articol_slug;top_bestseller;imagine_url;imagine_alt;imagine_title
+1;CeraVe Hydrating Cleanser;ingrijirea-tenului;curatare-ten;Curățare;Emulsie de curățare cu 3 ceramide esențiale și acid hialuronic, ideală pentru ten normal-uscat.;#;cerave-hydrating-cleanser-pareri;da;images/produse/cerave-hydrating-cleanser.webp;CeraVe Hydrating Cleanser emulsie de curățare hidratantă;CeraVe Hydrating Cleanser – vezi preț și detalii
+2;La Roche-Posay Anthelios UVMune 400 SPF 50+;ingrijirea-tenului;protectie-solara-spf;Protecție Solară;Fluid ultralejer fără urme albe, cu protecție avansată împotriva razelor UVA/UVB.;#;;da;images/produse/la-roche-posay-anthelios-spf50.webp;La Roche-Posay Anthelios UVMune 400 SPF 50+ fluid invizibil;La Roche-Posay Anthelios SPF 50+ – vezi preț și detalii
+3;La Roche-Posay Hyalu B5 Serum;ingrijirea-tenului;hidratare-seruri;Ser Hidratant;Ser concentrat cu acid hialuronic pur și vitamina B5 pentru hidratare și reumplere.;#;;nu;;;
+4;Bioderma Sensibio H2O Apă Micelară;ingrijirea-tenului;curatare-ten;Demachiere;Soluție micelară dermatologică pentru ten sensibil, curăță delicat machiajul și impuritățile.;#;;da;;;
+5;La Roche-Posay Effaclar Gel Spumant;ingrijirea-tenului;curatare-ten;Ten Mixt-Gras;Gel purifiant fără săpun, reglează excesul de sebum și curăță porii în profunzime.;#;;nu;;;
+6;CeraVe SA Smoothing Cleanser;ingrijirea-tenului;curatare-ten;Curățare Profundă;Gel cu acid salicilic și ceramide pentru netezirea texturii neuniforme a pielii.;#;;nu;;;
+7;CeraVe Moisturising Cream;ingrijirea-tenului;hidratare-seruri;Hidratare Intensă;Cremă bogată cu ceramide și acid hialuronic pentru ten uscat și foarte uscat, față și corp.;#;;nu;;;
+8;La Roche-Posay Cicaplast Baume B5+;ingrijirea-tenului;hidratare-seruri;Calmare & Reparare;Balsam reparator multi-uz cu pantenol și madecassoside pentru piele iritată sau sensibilizată.;#;;nu;;;
+9;The Ordinary Niacinamide 10% + Zinc 1%;ingrijirea-tenului;hidratare-seruri;Ser Niacinamidă;Ser echilibrant care reduce aspectul porilor dilatați și controlează excesul de sebum.;#;;nu;;;
+10;Vichy Minéral 89 Booster;ingrijirea-tenului;hidratare-seruri;Hidratare Lejeră;Gel hidratant zilnic cu 89% apă vulcanică Vichy și acid hialuronic pentru un ten plin de vitalitate.;#;;nu;;;
+11;Beauty of Joseon Relief Sun SPF 50+;ingrijirea-tenului;protectie-solara-spf;K-Beauty Bestseller;Cremă hidratantă cu extract de orez și probiotice, finisaj natural și confortabil.;#;;nu;;;
+12;Eucerin Oil Control Sun Gel-Cream SPF 50+;ingrijirea-tenului;protectie-solara-spf;Ten Gras / Acneic;Efect matifiant de lungă durată, textură gel-cremă non-grasă pentru ten mixt sau gras.;#;;nu;;;
+13;Bioderma Photoderm Aquafluide SPF 50+;ingrijirea-tenului;protectie-solara-spf;Protecție Zilnică;Textură apoasă, senzație de piele curată, ideală ca bază de machiaj.;#;;nu;;;
+14;La Roche-Posay Retinol B3 Serum;ingrijirea-tenului;anti-aging;Retinol Pur;Ser regenerant cu retinol pur și vitamina B3 pentru netezirea ridurilor și uniformizarea tenului.;#;;nu;;;
+15;Vichy Liftactiv Supreme Vitamina C 15%;ingrijirea-tenului;anti-aging;Vitamina C;Ser antioxidant concentrat pentru luminozitate intensă și combaterea semnelor de oboseală.;#;;nu;;;
+16;CeraVe Resurfacing Retinol Serum;ingrijirea-tenului;anti-aging;Retinol Blând;Ajută la estomparea semnelor post-acneice și rafinarea texturii pielii, cu ceramide protectoare.;#;;nu;;;
+17;L'Oréal Paris Revitalift Laser X3;ingrijirea-tenului;anti-aging;Cremă Fermitate;Cremă de zi anti-rid cu Pro-Xylane și acid hialuronic pentru hidratare și fermitate.;#;;nu;;;
+18;Estée Lauder Double Wear Stay-in-Place;machiaj;machiaj-ten;Fond de ten;Fond de ten iconic cu rezistență de până la 24 de ore, finisaj mat natural și acoperire modulabilă.;#;;da;;;
+19;L'Oréal Paris True Match Fond de Ten;machiaj;machiaj-ten;Aspect Natural;Formulă hidratantă cu acid hialuronic care se adaptează perfect nuanței pielii.;#;;nu;;;
+20;L'Oréal Paris Infaillible 32H Fresh Wear;machiaj;machiaj-ten;Acoperire Mare;Textură ușoară care lasă pielea să respire, cu rezistență îndelungată și SPF 25.;#;;nu;;;
+21;Maybelline Instant Anti-Age Eraser;machiaj;machiaj-ten;Corector;Corector lichid lejer care acoperă cearcănele și iluminează zona ochilor fără să se strângă.;#;;nu;;;
+22;Maybelline Lash Sensational Sky High;machiaj;machiaj-ochi;Rimel;Mascara pentru alungire extremă și volum, cu periuță flexibilă care separă fiecare geană.;#;;da;;;
+23;L'Oréal Paris Volume Million Lashes;machiaj;machiaj-ochi;Volum Intens;Periuță elastomer pentru separare precisă și volum spectaculos.;#;;nu;;;
+24;NYX Professional Makeup Epic Ink Liner;machiaj;machiaj-ochi;Eyeliner Precis;Tuș lichid waterproof cu vârf tip cariocă ultra-subțire pentru linii precise.;#;;nu;;;
+25;NYX Micro Brow Pencil;machiaj;machiaj-ochi;Sprâncene;Creion mecanic subțire pentru umplerea și definirea naturală a sprâncenelor.;#;;nu;;;
+26;Maybelline SuperStay Matte Ink;machiaj;machiaj-buze;Ruj Rezistent;Ruj lichid mat cu pigment intens și rezistență de până la 16 ore fără transfer.;#;;nu;;;
+27;Maybelline Lifter Gloss cu Acid Hialuronic;machiaj;machiaj-buze;Luciu & Volum;Gloss hidratant care netezește buzele și oferă un luciu oglindă fără senzație lipicioasă.;#;;nu;;;
+28;NYX Fat Oil Lip Drip;machiaj;machiaj-buze;Ulei de Buze;Ulei nutritiv cu ulei de mure și squalan pentru hidratare și strălucire.;#;;nu;;;
+29;La Roche-Posay Cicaplast Levres;machiaj;machiaj-buze;Balsam Reparator;Balsam barieră pentru buze uscate și crăpate, cu pantenol 5%.;#;;nu;;;
+30;Yves Saint Laurent Libre Eau de Parfum;parfumuri;parfumuri-dama;Parfum Damă;Combinație modernă între lavanda franțuzească, floarea de portocal și vanilia caldă.;#;;da;;;
+31;Lancôme La Vie Est Belle Eau de Parfum;parfumuri;parfumuri-dama;Parfum Damă;Parfum iconic dulce-floral cu iris, iasomie, patchouli și pralină.;#;;nu;;;
+32;Carolina Herrera Good Girl;parfumuri;parfumuri-dama;Oriental-Floral;Contrast seducător între tuberoză, iasomie, boabe de tonka și cacao.;#;;nu;;;
+33;Giorgio Armani My Way Eau de Parfum;parfumuri;parfumuri-dama;Floral Luminos;Buchet de flori albe (tuberoză și iasomie) completat de bergamotă și vanilie de Madagascar.;#;;nu;;;
+34;Dior Sauvage Eau de Parfum;parfumuri;parfumuri-barbati;Parfum Bărbați;Prospețime intensă de bergamotă combinată cu note calde de ambroxan și vanilie.;#;;da;;;
+35;Bleu de Chanel Eau de Parfum;parfumuri;parfumuri-barbati;Lemnos-Aromatic;Eleganță atemporală cu note de grepfrut, tămâie, ghimbir și lemn de santal.;#;;nu;;;
+36;Giorgio Armani Acqua di Giò Profondo;parfumuri;parfumuri-barbati;Acvatic-Proaspăt;Prospețime marină intensă cu note aromatice și minerale.;#;;nu;;;
+37;Paco Rabanne 1 Million;parfumuri;parfumuri-barbati;Condimentat-Dulce;Parfum intens cu note de mandarină roșie, scorțișoară, piele și ambră.;#;;nu;;;
+38;Lattafa Khamrah Eau de Parfum;parfumuri;parfumuri-arabesti;Parfum Arăbesc;Aromă unisex caldă cu scorțișoară, nucșoară, curmale și vanilie, cu persistență remarcabilă.;#;;nu;;;
+39;Lattafa Yara Eau de Parfum;parfumuri;parfumuri-arabesti;Damă Vanilat;Aromă cremoasă, feminină, cu note tropicale, orhidee, vanilie și mosc.;#;;nu;;;
+40;Armaf Club de Nuit Intense Man;parfumuri;parfumuri-arabesti;Bărbați Proaspăt;Note citrice vibrante de lămâie și ananas pe o bază lemnoasă și afumată.;#;;nu;;;
+41;Lattafa Bade'e Al Oud Honor & Glory;parfumuri;parfumuri-arabesti;Unisex Dulce-Lemnos;Combinație modernă de ananas caramelizat, scorțișoară, benzoin și lemn de santal.;#;;nu;;;
+42;Moroccanoil Treatment Original;ingrijirea-parului;;Ulei Tratament;Ulei nutritiv cu ulei de argan pentru netezire, strălucire și descurcare ușoară.;#;;da;;;
+43;Olaplex No. 7 Bonding Oil;ingrijirea-parului;;Reparare Intensă;Ulei reparator ultralejer care reface legăturile firului de păr și oferă protecție termică până la 230°C.;#;;nu;;;
+44;L'Oréal Professionnel Absolut Repair Mask;ingrijirea-parului;;Mască Nutritivă;Mască profesională cu quinoa aurie și proteine pentru păr uscat și deteriorat.;#;;nu;;;
+45;Kérastase Elixir Ultime L'Huile Originale;ingrijirea-parului;;Elixir Strălucire;Ulei de păr multifuncțional cu ulei de camelie pentru catifelare și controlul efectului anti-frizz.;#;;nu;;;
