@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ghiduri de îngrijire, topuri și comparații detaliate între cele mai populare produse cosmetice, dermatocosmetice și parfumuri.">
+  <title>Ghiduri & Comparații Cosmetice | Beauty-Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Stiluri dedicate paginii de Ghiduri & Comparații */
+    .page-header {
+      background-color: var(--bg-hover);
+      padding: 48px 0;
+      border-bottom: 1px solid #fbcfe8;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .page-header h1 {
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      max-width: 720px;
+      font-size: 1.05rem;
+    }
+
+    /* Articol de comparație complet (Exemplu gata de publicat) */
+    .featured-comparison {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .featured-comparison h2 {
+      font-size: 1.65rem;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .featured-comparison .intro-text {
+      color: var(--text-main);
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    /* Tabel comparativ */
+    .comparison-table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 14px 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .comparison-table th {
+      background-color: var(--bg-light);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background-color: #fcfcfd;
+    }
+
+    /* Casete Pro / Contra & Verdict */
+    .versus-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .versus-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 22px;
+      background-color: var(--bg-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .versus-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .versus-card ul {
+      margin: 0 0 18px 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .versus-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Listă alte ghiduri */
+    .articles-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .article-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .article-card h3 {
+      font-size: 1.15rem;
+      margin: 10px 0;
+    }
+
+    .article-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "CeraVe Hydrating Cleanser vs. La Roche-Posay Toleriane: Ce gel de curățare să alegi?",
+      "description": "Comparație detaliată între CeraVe Hydrating Cleanser și La Roche-Posay Toleriane Caring Wash în funcție de tipul de ten, ingrediente și textură.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@type": "Organization",
+        "name": "Beauty-Shop"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Beauty-Shop"
+      },
+      "inLanguage": "ro-RO"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ce diferență este între CeraVe Hydrating Cleanser și La Roche-Posay Toleriane?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CeraVe Hydrating Cleanser are o textură de emulsie cremoasă care nu face spumă și conține 3 ceramide esențiale și acid hialuronic pentru ten normal-uscat, în timp ce La Roche-Posay Toleriane Caring Wash are o textură de cremă spumantă blândă cu niacinamidă și pantenol, ideală pentru tenul sensibil sau reactiv."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce gel de curățare să aleg pentru tenul uscat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pentru tenul uscat sau deshidratat, CeraVe Hydrating Cleanser este recomandat datorită ceramidelor și acidului hialuronic care refac bariera cutanată fără să usuce pielea."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce produs de curățare este mai potrivit pentru tenul sensibil sau iritat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La Roche-Posay Toleriane Caring Wash este optimizat pentru tenul sensibil, reactiv sau aflat sub tratamente cu retinol ori acizi, calmând imediat pielea."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="header-placeholder"></div>
+
+  <!-- Antet Pagină -->
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Acasă</a> / Ghiduri & Comparații</div>
+      <h1>Ghiduri de îngrijire și comparații între produse</h1>
+      <p>Analize clare, comparații directe între branduri consacrate și recomandări evergreen ca să alegi exact ce i se potrivește tenului și bugetului tău.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+
+      <!-- Exemplu de comparație completă cu tabel și butoane de afiliere -->
+      <article class="featured-comparison">
+        <div class="article-meta">
+          <span class="product-tag" style="margin-bottom: 0;">Comparație Dermatocosmetice</span>
+          <span>Actualizat: Decembrie 2026</span>
+        </div>
+        <h2>CeraVe Hydrating Cleanser vs. La Roche-Posay Toleriane: Ce gel de curățare să alegi?</h2>
+        <p class="intro-text">Ambele produse sunt recomandate frecvent de dermatologi pentru curățarea zilnică fără a usca pielea. Diferența majoră constă în textura formulei și tipul de ten pentru care au fost optimizate.</p>
+
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Caracteristică</th>
+                <th>CeraVe Hydrating Cleanser</th>
+                <th>La Roche-Posay Toleriane Caring Wash</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tip de ten recomandat</strong></td>
+                <td>Normal spre uscat, deshidratat</td>
+                <td>Sensibil, reactiv, intolerant</td>
+              </tr>
+              <tr>
+                <td><strong>Ingrediente cheie</strong></td>
+                <td>3 ceramide esențiale, acid hialuronic</td>
+                <td>Niacinamidă, pantenol, apă termală</td>
+              </tr>
+              <tr>
+                <td><strong>Textură</strong></td>
+                <td>Emulsie cremoasă (nu face spumă)</td>
+                <td>Cremă spumantă foarte blândă</td>
+              </tr>
+              <tr>
+                <td><strong>Parfum / Săpun</strong></td>
+                <td>Fără parfum, non-comedogenic</td>
+                <td>Fără parfum, fără conservanți iritanți</td>
+              </tr>
+              <tr>
+                <td><strong>Raport cantitate / preț</strong></td>
+                <td>Foarte avantajos (disponibil și la 473 ml / 1000 ml)</td>
+                <td>Mediu (flacon standard 400 ml)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="versus-boxes">
+          <div class="versus-card">
+            <div>
+              <h3>Alege CeraVe Hydrating Cleanser dacă:</h3>
+              <ul>
+                <li>Ai tenul uscat sau simți pielea „strânsă” după spălare.</li>
+                <li>Vrei un produs economic, în recipient mare, pentru toată familia.</li>
+                <li>Cauți refacerea barierei cutanate cu ceramide.</li>
+              </ul>
+            </div>
+            <a href="#" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi oferta CeraVe în magazin</a>
+          </div>
+
+          <div class="versus-card">
+            <div>
+              <h3>Alege La Roche-Posay Toleriane dacă:</h3>
+              <ul>
+                <li>Ai tenul sensibil, predispus la roșeață sau iritații.</li>
+                <li>Preferi o textură care se clătește ușor și calmează imediat.</li>
+                <li>Folosești tratamente active (retinol, acizi) și ai nevoie de calmare.</li>
+              </ul>
+            </div>
+            <a href="#" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi oferta La Roche-Posay în magazin</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Alte ghiduri evergreen -->
+      <div class="section-header" style="text-align: left;">
+        <h2>Alte ghiduri utile pentru rutina ta</h2>
+        <p>Articole evergreen cu recomandări testate</p>
+      </div>
+
+      <div class="articles-list">
+        <article class="article-card">
+          <div>
+            <span class="product-tag">Protecție Solară</span>
+            <h3>Top 7 creme cu SPF 50 care nu lasă peliculă albă</h3>
+            <p>Am comparat cele mai apreciate formule fluide de la La Roche-Posay, Beauty of Joseon și Eucerin pentru utilizare zilnică sub machiaj.</p>
+          </div>
+          <a href="#" class="guide-link">Citește ghidul complet &rarr;</a>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <span class="product-tag">Parfumuri</span>
+            <h3>Parfumuri arăbești vs. Parfumuri designer: Merită alternativele?</h3>
+            <p>Analizăm persistența și notele celor mai populare parfumuri de la Lattafa și Armaf comparativ cu variantele clasice.</p>
+          </div>
+          <a href="#" class="guide-link">Citește comparația &rarr;</a>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <span class="product-tag">Îngrijirea părului</span>
+            <h3>Olaplex No. 7 vs. Moroccanoil Treatment: Ce ulei de păr să alegi?</h3>
+            <p>Două dintre cele mai vândute uleiuri profesionale pentru păr deteriorat sau electrizat, puse față în față.</p>
+          </div>
+          <a href="#" class="guide-link">Citește comparația &rarr;</a>
+        </article>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

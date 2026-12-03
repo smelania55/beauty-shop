@@ -1,0 +1,8 @@
+{
+  "name": "beauty-shop-info",
+  "version": "1.0.0",
+  "description": "Generator static pentru beauty-shop.info bazat pe CSV si JSON",
+  "scripts": {
+    "build": "node build.js"
+  }
+}
