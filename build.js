@@ -274,8 +274,8 @@ const CATEGORY_PAGES = [
   {
     file: 'recomandari-evergreen.html',
     cleanPath: '/recomandari-evergreen',
-    name: 'Top Bestsellers (Selecție Evergreen)',
-    title: 'Top Bestsellers – Cele Mai Căutate Produse Cosmetice Evergreen',
+    name: 'Recomandări de top (Selecție Evergreen)',
+    title: 'Recomandări de Top – Cele Mai Căutate Produse Cosmetice Evergreen',
     metaDesc: 'Selecția completă cu cele mai apreciate produse evergreen din îngrijirea tenului, machiaj, parfumuri și îngrijirea părului.',
     lead: 'Produsele cu cele mai bune recenzii și cea mai mare recurență, pe care te poți baza în orice sezon.',
     filter: p => p.top_bestseller.toLowerCase() === 'da'
@@ -296,7 +296,7 @@ function build() {
     { loc: `${DOMAIN}/`, lastmod: TODAY, changefreq: 'daily', priority: '1.0' }
   ];
 
-  // 1. Generează paginile de categorii și Top Bestsellers
+  // 1. Generează paginile de categorii și Recomandări de top
   CATEGORY_PAGES.forEach(cfg => {
     let matched = produse.filter(cfg.filter);
     if (cfg.limit) matched = matched.slice(0, cfg.limit);
@@ -379,6 +379,11 @@ function build() {
     const dataPub = art.data_publicare || TODAY;
     const dataMod = art.data_actualizare || dataPub;
 
+    const categoryHref = prod.categorie ? `${prod.categorie}.html` : 'recomandari-evergreen.html';
+    const categoryAffLink = art.link_categorie_afiliat || categoryHref;
+    const categoryAffIsExternal = Boolean(art.link_categorie_afiliat);
+    const categoryBtnText = art.text_buton_categorie || 'Vezi toată gama în magazin';
+
     const isOrg = autor.toLowerCase().includes('beauty-shop') || autor.toLowerCase().includes('echipa');
 
     const metaLineHtml = `<div class="article-meta-bar">De <strong>${escapeHtml(autor)}</strong> • Publicat: ${formatDateRo(dataPub)} • Actualizat: ${formatDateRo(dataMod)}</div>`;
@@ -395,17 +400,26 @@ function build() {
             <p>${escapeHtml(f.a)}</p>
           </div>`).join('\n');
 
+    const secondaryBtnHtml = categoryAffIsExternal
+      ? `<a href="${escapeHtml(categoryAffLink)}" class="btn-secondary-outline" rel="sponsored nofollow noopener" target="_blank">${escapeHtml(categoryBtnText)}</a>`
+      : `<a href="${escapeHtml(categoryHref)}" class="btn-secondary-outline">Explorează categoria pe site</a>`;
+
     const contentHtml = `      <article class="seo-article">
         ${mainImageHtml}
-        ${art.intro || ''}
+        <div class="article-intro">
+          ${art.intro || ''}
+        </div>
 
         <div class="cta-box">
           <div class="cta-box-info">
             <span class="product-tag" style="margin-bottom: 6px;">${escapeHtml(prod.tag || 'Recomandare Evergreen')}</span>
             <h3>${escapeHtml(prodName)}</h3>
-            <p>Verifică disponibilitatea și prețul actualizat la magazinele partenere.</p>
+            <p>Verifică disponibilitatea, prețul actualizat sau explorează alternativele din aceeași gamă.</p>
           </div>
-          <a href="${escapeHtml(affiliateLink)}" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi oferta în magazin</a>
+          <div class="cta-buttons-group">
+            <a href="${escapeHtml(affiliateLink)}" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi oferta în magazin</a>
+            ${secondaryBtnHtml}
+          </div>
         </div>
 
         ${art.continut_html || ''}
@@ -431,12 +445,20 @@ function build() {
             <h3>Verdict Beauty-Shop: Merită cumpărat?</h3>
             <p>${escapeHtml(art.verdict || '')}</p>
           </div>
-          <a href="${escapeHtml(affiliateLink)}" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Verifică prețul în magazin</a>
+          <div class="cta-buttons-group">
+            <a href="${escapeHtml(affiliateLink)}" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Verifică prețul în magazin</a>
+            ${secondaryBtnHtml}
+          </div>
         </div>
 
         <h2>Întrebări frecvente</h2>
         <div class="faq-list">
 ${faqHtml}
+        </div>
+
+        <div class="article-category-nav">
+          <p>Cauți și alte produse testate și recomandate pentru rutina ta zilnică?</p>
+          <a href="${escapeHtml(categoryHref)}" class="guide-link">Vezi toate produsele din această categorie &rarr;</a>
         </div>
       </article>`;
 
@@ -469,7 +491,7 @@ ${faqHtml}
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Acasă', item: `${DOMAIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Top Bestsellers', item: `${DOMAIN}/recomandari-evergreen` },
+          { '@type': 'ListItem', position: 2, name: 'Recomandări de top', item: `${DOMAIN}/recomandari-evergreen` },
           { '@type': 'ListItem', position: 3, name: prodName, item: `${DOMAIN}/${art.slug}` }
         ]
       },
@@ -491,7 +513,7 @@ ${faqHtml}
       title: art.titlu,
       metaDescription: art.meta_description,
       canonicalPath: `/${art.slug}`,
-      breadcrumbHtml: `<a href="index.html">Acasă</a> / <a href="recomandari-evergreen.html">Top Bestsellers</a> / ${escapeHtml(prodName)}`,
+      breadcrumbHtml: `<a href="index.html">Acasă</a> / <a href="recomandari-evergreen.html">Recomandări de top</a> / ${escapeHtml(prodName)}`,
       h1: art.titlu,
       lead: art.meta_description,
       metaLineHtml,
