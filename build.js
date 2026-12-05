@@ -272,8 +272,8 @@ const CATEGORY_PAGES = [
     filter: p => p.categorie === 'ingrijirea-parului'
   },
   {
-    file: 'recomandari-evergreen.html',
-    cleanPath: '/recomandari-evergreen',
+    file: 'recomandari.html',
+    cleanPath: '/recomandari',
     name: 'Recomandări de top (Selecție Evergreen)',
     title: 'Recomandări de Top – Cele Mai Căutate Produse Cosmetice Evergreen',
     metaDesc: 'Selecția completă cu cele mai apreciate produse evergreen din îngrijirea tenului, machiaj, parfumuri și îngrijirea părului.',
@@ -379,7 +379,7 @@ function build() {
     const dataPub = art.data_publicare || TODAY;
     const dataMod = art.data_actualizare || dataPub;
 
-    const categoryHref = prod.categorie ? `${prod.categorie}.html` : 'recomandari-evergreen.html';
+    const categoryHref = prod.categorie ? `${prod.categorie}.html` : 'recomandari.html';
     const categoryAffLink = art.link_categorie_afiliat || categoryHref;
     const categoryAffIsExternal = Boolean(art.link_categorie_afiliat);
     const categoryBtnText = art.text_buton_categorie || 'Vezi toată gama în magazin';
@@ -491,7 +491,7 @@ ${faqHtml}
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Acasă', item: `${DOMAIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Recomandări de top', item: `${DOMAIN}/recomandari-evergreen` },
+          { '@type': 'ListItem', position: 2, name: 'Recomandări de top', item: `${DOMAIN}/recomandari` },
           { '@type': 'ListItem', position: 3, name: prodName, item: `${DOMAIN}/${art.slug}` }
         ]
       },
@@ -513,7 +513,7 @@ ${faqHtml}
       title: art.titlu,
       metaDescription: art.meta_description,
       canonicalPath: `/${art.slug}`,
-      breadcrumbHtml: `<a href="index.html">Acasă</a> / <a href="recomandari-evergreen.html">Recomandări de top</a> / ${escapeHtml(prodName)}`,
+      breadcrumbHtml: `<a href="index.html">Acasă</a> / <a href="recomandari.html">Recomandări de top</a> / ${escapeHtml(prodName)}`,
       h1: art.titlu,
       lead: art.meta_description,
       metaLineHtml,

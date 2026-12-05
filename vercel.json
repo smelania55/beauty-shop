@@ -1,3 +1,10 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/recomandari-evergreen",
+      "destination": "/recomandari",
+      "permanent": true
+    }
+  ]
 }
