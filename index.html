@@ -1,153 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Descoperă cele mai bune produse de îngrijire a tenului, machiaj, parfumuri și ghiduri de frumusețe pe Beauty-Shop.info.">
-  <title>Beauty-Shop | Produse de îngrijire, machiaj și parfumuri recomandate</title>
-  <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Descoperă cele mai bune produse de îngrijire a tenului, machiaj, parfumuri și ghiduri de frumusețe pe Beauty-Shop.info." />
+    <title>
+      Beauty-Shop | Produse de îngrijire, machiaj și parfumuri recomandate
+    </title>
+    <link rel="stylesheet" href="style.css" />
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://beauty-shop.info/#website",
-      "url": "https://beauty-shop.info/",
-      "name": "Beauty-Shop",
-      "description": "Ghidul tău zilnic pentru produse cosmetice testate, rutine eficiente și recomandări de încredere pentru îngrijire, machiaj și parfumuri.",
-      "inLanguage": "ro-RO"
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://beauty-shop.info/#organization",
-      "name": "Beauty-Shop",
-      "url": "https://beauty-shop.info/"
-    }
-  ]
-}
-  </script>
-</head>
-<body>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://beauty-shop.info/#website",
+            "url": "https://beauty-shop.info/",
+            "name": "Beauty-Shop",
+            "description": "Ghidul tău zilnic pentru produse cosmetice testate, rutine eficiente și recomandări de încredere pentru îngrijire, machiaj și parfumuri.",
+            "inLanguage": "ro-RO"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://beauty-shop.info/#organization",
+            "name": "Beauty-Shop",
+            "url": "https://beauty-shop.info/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Header încărcat dinamic -->
+    <div id="header-placeholder"></div>
 
-  <!-- Header încărcat dinamic -->
-  <div id="header-placeholder"></div>
-
-  <!-- Secțiune Hero -->
-  <section class="hero-section">
-    <div class="container hero-content">
-      <span class="hero-badge">Selecție Evergreen • Testate și apreciate</span>
-      <h1>Produse de frumusețe esențiale pentru rutina ta zilnică</h1>
-      <p>Am selectat cele mai populare dermatocosmetice, parfumuri iconice și produse de machiaj care își merită investiția, alături de ghiduri clare de alegere.</p>
-      <div class="hero-actions">
-        <a href="#recomandari" class="btn btn-primary">Vezi Top Recomandari</a>
-        <a href="ghiduri-comparatii.html" class="btn btn-secondary">Citește Ghidurile</a>
+    <!-- Secțiune Hero -->
+    <section class="hero-section">
+      <div class="container hero-content">
+        <span class="hero-badge"
+          >Selecție Evergreen • Testate și apreciate</span
+        >
+        <h1>Produse de frumusețe esențiale pentru rutina ta zilnică</h1>
+        <p>
+          Am selectat cele mai populare dermatocosmetice, parfumuri iconice și
+          produse de machiaj care își merită investiția, alături de ghiduri
+          clare de alegere.
+        </p>
+        <div class="hero-actions">
+          <a href="#recomandari" class="btn btn-primary"
+            >Vezi Top Recomandari</a
+          >
+          <a href="ghiduri-comparatii.html" class="btn btn-secondary"
+            >Citește Ghidurile</a
+          >
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Secțiune Categorii -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Explorează categoriile principale</h2>
-        <p>Alege rapid categoria potrivită nevoilor tale</p>
+    <!-- Secțiune Categorii -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explorează categoriile principale</h2>
+          <p>Alege rapid categoria potrivită nevoilor tale</p>
+        </div>
+        <div class="categories-grid">
+          <a href="ingrijirea-tenului.html" class="category-card">
+            <div class="cat-icon">🧴</div>
+            <h3>Îngrijirea tenului</h3>
+            <p>Curățare blândă, seruri active și protecție SPF 50</p>
+          </a>
+          <a href="machiaj.html" class="category-card">
+            <div class="cat-icon">💄</div>
+            <h3>Machiaj</h3>
+            <p>Fonduri de ten rezistente, rimeluri și rujuri clasice</p>
+          </a>
+          <a href="parfumuri.html" class="category-card">
+            <div class="cat-icon">✨</div>
+            <h3>Parfumuri</h3>
+            <p>Arome persistente pentru damă, bărbați și parfumuri arăbești</p>
+          </a>
+          <a href="ingrijirea-parului.html" class="category-card">
+            <div class="cat-icon">💆‍♀️</div>
+            <h3>Îngrijirea părului</h3>
+            <p>Măști reparatoare, uleiuri nutritive și protecție termică</p>
+          </a>
+        </div>
       </div>
-      <div class="categories-grid">
-        <a href="ingrijirea-tenului.html" class="category-card">
-          <div class="cat-icon">🧴</div>
-          <h3>Îngrijirea tenului</h3>
-          <p>Curățare blândă, seruri active și protecție SPF 50</p>
-        </a>
-        <a href="machiaj.html" class="category-card">
-          <div class="cat-icon">💄</div>
-          <h3>Machiaj</h3>
-          <p>Fonduri de ten rezistente, rimeluri și rujuri clasice</p>
-        </a>
-        <a href="parfumuri.html" class="category-card">
-          <div class="cat-icon">✨</div>
-          <h3>Parfumuri</h3>
-          <p>Arome persistente pentru damă, bărbați și parfumuri arăbești</p>
-        </a>
-        <a href="ingrijirea-parului.html" class="category-card">
-          <div class="cat-icon">💆‍♀️</div>
-          <h3>Îngrijirea părului</h3>
-          <p>Măști reparatoare, uleiuri nutritive și protecție termică</p>
-        </a>
+    </section>
+
+    <!-- Secțiune Produse Evergreen -->
+    <section class="section bg-light" id="recomandari">
+      <div class="container">
+        <div class="section-header">
+          <h2>Recomandări cele mai vândute cosmetice</h2>
+          <p>
+            Produse de bază cu recenzii excelente, disponibile la partenerii
+            noștri
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <!-- Produs 1 -->
+          <article class="product-card">
+            <div>
+              <div class="product-img-wrap">
+                <img
+                  src="images/produse/cerave-hydrating-cleanser.webp"
+                  alt="CeraVe Hydrating Cleanser emulsie de curățare hidratantă"
+                  title="CeraVe Hydrating Cleanser – vezi preț și detalii"
+                  loading="lazy" />
+              </div>
+              <span class="product-tag">Îngrijirea tenului</span>
+              <h3>
+                <a
+                  href="cerave-hydrating-cleanser-pareri.html"
+                  class="product-title-link"
+                  >CeraVe Hydrating Cleanser</a
+                >
+              </h3>
+              <p class="product-desc">
+                Emulsie de curățare hidratantă cu ceramide și acid hialuronic
+                pentru ten normal-uscat.
+              </p>
+            </div>
+            <div class="product-actions">
+              <a
+                href="cerave-hydrating-cleanser-pareri.html"
+                class="guide-link"
+                style="text-align: center; font-size: 0.92rem"
+                >Citește recenzia completă &rarr;</a
+              >
+              <a
+                href="https://event.2performant.com/events/click?ad_type=quicklink&aff_code=8dc35e78d&unique=c6dae5faa&redirect_to=https%253A%252F%252Fwww.notino.ro%252Fcerave%252Fcleansers-emulsie-pentru-curatare-cu-efect-de-hidratare%252F"
+                class="btn-affiliate"
+                rel="sponsored nofollow noopener"
+                target="_blank"
+                >Vezi prețul în magazin</a
+              >
+            </div>
+          </article>
+
+          <!-- Produs 2 -->
+          <article class="product-card">
+            <div>
+              <span class="product-tag">Protecție Solară</span>
+              <h3>La Roche-Posay Anthelios UVMune 400 SPF 50+</h3>
+              <p class="product-desc">
+                Fluid invizibil cu protecție foarte ridicată, ideal pentru
+                utilizare zilnică sub machiaj.
+              </p>
+            </div>
+            <a href="protectie-solara-spf.html" class="btn-affiliate"
+              >Vezi produse SPF 50+</a
+            >
+          </article>
+
+          <!-- Produs 3 -->
+          <article class="product-card">
+            <div>
+              <span class="product-tag">Parfum Damă</span>
+              <h3>Yves Saint Laurent Libre Eau de Parfum</h3>
+              <p class="product-desc">
+                Aromă florală sofisticată cu note de lavandă, floare de portocal
+                și vanilie.
+              </p>
+            </div>
+            <a href="parfumuri-dama.html" class="btn-affiliate"
+              >Vezi parfumuri damă</a
+            >
+          </article>
+
+          <!-- Produs 4 -->
+          <article class="product-card">
+            <div>
+              <span class="product-tag">Îngrijirea părului</span>
+              <h3>Moroccanoil Treatment Original</h3>
+              <p class="product-desc">
+                Ulei tratament cu ulei de argan pentru strălucire, hidratare și
+                netezirea firelor rebele.
+              </p>
+            </div>
+            <a href="ingrijirea-parului.html" class="btn-affiliate"
+              >Vezi îngrijirea părului</a
+            >
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Secțiune Produse Evergreen -->
-  <section class="section bg-light" id="recomandari">
-    <div class="container">
-      <div class="section-header">
-        <h2>Recomandări cele mai vandute cosmetice </h2>
-        <p>Produse de bază cu recenzii excelente, disponibile la partenerii noștri</p>
+    <!-- Secțiune Ghiduri & Comparații -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Ghiduri & Comparații recente</h2>
+          <p>Te ajutăm să alegi produsul potrivit înainte să comanzi</p>
+        </div>
+        <div class="guides-grid">
+          <article class="guide-card">
+            <h3>CeraVe vs. La Roche-Posay: Ce gel de curățare să alegi?</h3>
+            <p>
+              Comparație detaliată între cele două branduri dermatocosmetice în
+              funcție de tipul tău de ten.
+            </p>
+            <a href="ghiduri-comparatii.html" class="guide-link"
+              >Citește comparația &rarr;</a
+            >
+          </article>
+          <article class="guide-card">
+            <h3>Top 7 creme cu SPF 50 care nu încarcă tenul</h3>
+            <p>
+              Selecție cu cele mai bune formule lejere, fără peliculă albă,
+              potrivite pentru orice sezon.
+            </p>
+            <a href="ghiduri-comparatii.html" class="guide-link"
+              >Vezi topul complet &rarr;</a
+            >
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="products-grid">
-        <!-- Produs 1 -->
-        <article class="product-card">
-          <span class="product-tag">Îngrijirea tenului</span>
-          <h3>CeraVe Hydrating Cleanser</h3>
-          <p class="product-desc">Gel de curățare hidratant cu ceramide și acid hialuronic pentru ten normal-uscat.</p>
-          <a href="#" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi prețul în magazin</a>
-        </article>
+    <!-- Footer încărcat dinamic -->
+    <div id="footer-placeholder"></div>
 
-        <!-- Produs 2 -->
-        <article class="product-card">
-          <span class="product-tag">Protecție Solară</span>
-          <h3>La Roche-Posay Anthelios UVMune 400 SPF 50+</h3>
-          <p class="product-desc">Fluid invizibil cu protecție foarte ridicată, ideal pentru utilizare zilnică sub machiaj.</p>
-          <a href="#" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi prețul în magazin</a>
-        </article>
-
-        <!-- Produs 3 -->
-        <article class="product-card">
-          <span class="product-tag">Parfum Damă</span>
-          <h3>Yves Saint Laurent Libre Eau de Parfum</h3>
-          <p class="product-desc">Aromă florală sofisticată cu note de lavandă, floare de portocal și vanilie.</p>
-          <a href="#" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi prețul în magazin</a>
-        </article>
-
-        <!-- Produs 4 -->
-        <article class="product-card">
-          <span class="product-tag">Îngrijirea părului</span>
-          <h3>Moroccanoil Treatment Original</h3>
-          <p class="product-desc">Ulei tratament cu ulei de argan pentru strălucire, hidratare și netezirea firelor rebele.</p>
-          <a href="#" class="btn-affiliate" rel="sponsored nofollow noopener" target="_blank">Vezi prețul în magazin</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Secțiune Ghiduri & Comparații -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Ghiduri & Comparații recente</h2>
-        <p>Te ajutăm să alegi produsul potrivit înainte să comanzi</p>
-      </div>
-      <div class="guides-grid">
-        <article class="guide-card">
-          <h3>CeraVe vs. La Roche-Posay: Ce gel de curățare să alegi?</h3>
-          <p>Comparație detaliată între cele două branduri dermatocosmetice în funcție de tipul tău de ten.</p>
-          <a href="ghiduri-comparatii.html" class="guide-link">Citește comparația &rarr;</a>
-        </article>
-        <article class="guide-card">
-          <h3>Top 7 creme cu SPF 50 care nu încarcă tenul</h3>
-          <p>Selecție cu cele mai bune formule lejere, fără peliculă albă, potrivite pentru orice sezon.</p>
-          <a href="ghiduri-comparatii.html" class="guide-link">Vezi topul complet &rarr;</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer încărcat dinamic -->
-  <div id="footer-placeholder"></div>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
