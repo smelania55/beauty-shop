@@ -53,6 +53,37 @@ function formatDateRo(isoDate) {
   return `${parseInt(parts[2], 10)} ${months[mIndex] || parts[1]} ${parts[0]}`;
 }
 
+function renderVideoHtml(videoUrl, title) {
+  if (!videoUrl) return "";
+  const url = String(videoUrl).trim();
+  if (!url) return "";
+
+  // YouTube Shorts (9:16 vertical)
+  const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
+  if (shortsMatch) {
+    const id = shortsMatch[1];
+    return `<div class="article-video-wrap" style="max-width: 360px; margin: 28px auto; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+          <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(id)}" title="${escapeHtml(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width: 100%; height: 100%; border: 0;"></iframe>
+        </div>`;
+  }
+
+  // YouTube standard (watch?v= sau youtu.be/) (16:9)
+  const ytMatch = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/,
+  );
+  if (ytMatch) {
+    const id = ytMatch[1];
+    return `<div class="article-video-wrap" style="margin: 28px 0; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+          <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(id)}" title="${escapeHtml(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width: 100%; height: 100%; border: 0;"></iframe>
+        </div>`;
+  }
+
+  // Fișier video local (.mp4 / .webm)
+  return `<div class="article-video-wrap" style="margin: 28px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+        <video src="${escapeHtml(url)}" controls playsinline preload="metadata" style="width: 100%; display: block; max-height: 540px; background: #000;"></video>
+      </div>`;
+}
+
 function renderProductCard(prod, articlesBySlug) {
   const hasArticle = prod.articol_slug && articlesBySlug[prod.articol_slug];
   const articleHref = hasArticle ? `${prod.articol_slug}.html` : "";
@@ -526,7 +557,10 @@ function build() {
       art.titlu;
     const imgTitle =
       (art.imagine && art.imagine.title) || prod.imagine_title || art.titlu;
-    const affiliateLink = prod.link_afiliat || "#";
+    const affiliateLink =
+      prod.link_afiliat && prod.link_afiliat !== "#"
+        ? prod.link_afiliat
+        : art.link_afiliat || "#";
     const prodName = prod.nume || art.titlu;
     const autor = art.autor || "Echipa Beauty-Shop";
     const dataPub = art.data_publicare || TODAY;
@@ -549,6 +583,8 @@ function build() {
     const mainImageHtml = imgUrl
       ? `<figure class="article-hero-figure"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(imgAlt)}" title="${escapeHtml(imgTitle)}" loading="eager"></figure>`
       : "";
+
+    const videoHtml = renderVideoHtml(art.video_url, prodName);
 
     const proHtml = (art.pro || [])
       .map((item) => `<li>${escapeHtml(item)}</li>`)
@@ -575,6 +611,8 @@ function build() {
         <div class="article-intro">
           ${art.intro || ""}
         </div>
+
+        ${videoHtml}
 
         <div class="cta-box">
           <div class="cta-box-info">
