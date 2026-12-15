@@ -2,7 +2,22 @@ const fs = require("fs");
 const path = require("path");
 
 const DOMAIN = "https://www.beauty-shop.info";
-const TODAY = new Date().toISOString().split("T")[0];
+
+// Data curentă în fusul orar al României (YYYY-MM-DD)
+function getTodayRo() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Bucharest",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === "year").value;
+  const m = parts.find((p) => p.type === "month").value;
+  const d = parts.find((p) => p.type === "day").value;
+  return `${y}-${m}-${d}`;
+}
+
+const TODAY = getTodayRo();
 
 // Parse semicolon-separated CSV safely
 function parseCSV(filePath) {
@@ -58,7 +73,6 @@ function renderVideoHtml(videoUrl, title) {
   const url = String(videoUrl).trim();
   if (!url) return "";
 
-  // YouTube Shorts (9:16 vertical)
   const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
   if (shortsMatch) {
     const id = shortsMatch[1];
@@ -67,7 +81,6 @@ function renderVideoHtml(videoUrl, title) {
         </div>`;
   }
 
-  // YouTube standard (watch?v= sau youtu.be/) (16:9)
   const ytMatch = url.match(
     /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/,
   );
@@ -78,7 +91,6 @@ function renderVideoHtml(videoUrl, title) {
         </div>`;
   }
 
-  // Fișier video local (.mp4 / .webm)
   return `<div class="article-video-wrap" style="margin: 28px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
         <video src="${escapeHtml(url)}" controls playsinline preload="metadata" style="width: 100%; display: block; max-height: 540px; background: #000;"></video>
       </div>`;
@@ -111,6 +123,36 @@ function renderProductCard(prod, articlesBySlug) {
             <p class="product-desc">${escapeHtml(prod.descriere_scurta)}</p>
           </div>
           ${actionsHtml}
+        </article>`;
+}
+
+function renderBlogCard(post) {
+  const href = `${post.slug}.html`;
+  const imgUrl = (post.imagine && post.imagine.url) || "";
+  const imgAlt = (post.imagine && post.imagine.alt) || post.titlu;
+  const imgTitle = (post.imagine && post.imagine.title) || post.titlu;
+  const autor = post.autor || "Echipa Beauty-Shop";
+  const dataPub = post.data_publicare || TODAY;
+  const dataMod = post.data_modificarii || dataPub;
+
+  const imgHtml = imgUrl
+    ? `<div class="product-img-wrap"><a href="${href}"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(imgAlt)}" title="${escapeHtml(imgTitle)}" loading="lazy"></a></div>`
+    : "";
+
+  return `        <article class="product-card">
+          <div>
+            ${imgHtml}
+            <span class="product-tag">${escapeHtml(post.categorie_blog || "Ghid & Sfaturi")}</span>
+            <h3><a href="${href}" class="product-title-link">${escapeHtml(post.titlu)}</a></h3>
+            <p class="product-desc">${escapeHtml(post.rezumat || post.meta_description || "")}</p>
+            <p style="font-size: 0.82rem; color: #666; margin-top: 10px;">
+              De <strong>${escapeHtml(autor)}</strong><br>
+              Publicat: ${formatDateRo(dataPub)} • Actualizat: ${formatDateRo(dataMod)}
+            </p>
+          </div>
+          <div class="product-actions">
+            <a href="${href}" class="guide-link" style="text-align: center; font-size: 0.92rem;">Citește articolul complet &rarr;</a>
+          </div>
         </article>`;
 }
 
@@ -436,9 +478,37 @@ const CATEGORY_PAGES = [
 
 function build() {
   const produse = parseCSV(path.join(__dirname, "data", "produse.csv"));
-  const articole = JSON.parse(
+  const allArticole = JSON.parse(
     fs.readFileSync(path.join(__dirname, "data", "articole.json"), "utf-8"),
   );
+
+  // Filtrare programare și pentru recenziile de produse
+  const articole = allArticole.filter((a) => {
+    const pubDate = a.data_publicare || TODAY;
+    return pubDate <= TODAY;
+  });
+
+  const blogFilePath = path.join(__dirname, "data", "blog.json");
+  let allBlogPosts = [];
+  if (fs.existsSync(blogFilePath)) {
+    allBlogPosts = JSON.parse(fs.readFileSync(blogFilePath, "utf-8"));
+  }
+
+  // Filtrare programare pentru articolele de blog (se publică doar cele cu data_publicare <= azi)
+  const publishedBlogPosts = allBlogPosts
+    .filter((post) => {
+      const pubDate = post.data_publicare || TODAY;
+      if (pubDate > TODAY) {
+        console.log(
+          `⏳ Programat pentru ${pubDate} (încă nepublicat): ${post.titlu}`,
+        );
+        return false;
+      }
+      return true;
+    })
+    .sort((a, b) =>
+      (b.data_publicare || "").localeCompare(a.data_publicare || ""),
+    );
 
   const produseById = {};
   produse.forEach((p) => {
@@ -546,7 +616,7 @@ function build() {
     });
   });
 
-  // 2. Generează toate articolele din data/articole.json
+  // 2. Generează toate articolele de recenzii din data/articole.json
   articole.forEach((art) => {
     const prod = produseById[String(art.produs_id)] || {};
     const imgUrl = (art.imagine && art.imagine.url) || prod.imagine_url || "";
@@ -578,7 +648,7 @@ function build() {
       autor.toLowerCase().includes("beauty-shop") ||
       autor.toLowerCase().includes("echipa");
 
-    const metaLineHtml = `<div class="article-meta-bar">De <strong>${escapeHtml(autor)}</strong> • Publicat: ${formatDateRo(dataPub)} • Actualizat: ${formatDateRo(dataMod)}</div>`;
+    const metaLineHtml = `<div class="article-meta-bar">De <strong>${escapeHtml(autor)}</strong> • Publicat: <time datetime="${escapeHtml(dataPub)}">${formatDateRo(dataPub)}</time> • Modificat: <time datetime="${escapeHtml(dataMod)}">${formatDateRo(dataMod)}</time></div>`;
 
     const mainImageHtml = imgUrl
       ? `<figure class="article-hero-figure"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(imgAlt)}" title="${escapeHtml(imgTitle)}" loading="eager"></figure>`
@@ -749,7 +819,202 @@ ${faqHtml}
     });
   });
 
-  // 3. Adaugă paginile statice fixe în sitemap.xml
+  // 3. Generează pagina blog.html și articolele de blog publicate din data/blog.json
+  const blogGridHtml = publishedBlogPosts.length
+    ? '      <div class="products-grid">\n' +
+      publishedBlogPosts.map((post) => renderBlogCard(post)).join("\n") +
+      "\n      </div>"
+    : '      <div class="info-banner"><p>Articolele noi sunt în curs de pregătire. Revino în curând!</p></div>';
+
+  const blogHubJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Acasă",
+            item: `${DOMAIN}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${DOMAIN}/blog`,
+          },
+        ],
+      },
+      {
+        "@type": "Blog",
+        name: "Blog Beauty-Shop – Ghiduri și Sfaturi de Îngrijire",
+        description:
+          "Articole practice, rutine de îngrijire a tenului, ghiduri despre retinol, protecție solară, parfumuri persistente și îngrijirea părului.",
+        url: `${DOMAIN}/blog`,
+      },
+    ],
+  };
+
+  const blogHubHtml = renderLayout({
+    title: "Blog – Ghiduri Practice de Îngrijire, Machiaj și Parfumuri",
+    metaDescription:
+      "Citește ghidurile și articolele de pe blogul Beauty-Shop: rutine de îngrijire a tenului, aplicarea retinolului, protecție SPF și sfaturi pentru parfumuri persistente.",
+    canonicalPath: "/blog",
+    breadcrumbHtml: '<a href="index.html">Acasă</a> / Blog',
+    h1: "Blog – Ghiduri și sfaturi practice",
+    lead: "Articole documentate despre rutine eficiente de îngrijire a tenului, ingrediente active, îngrijirea părului și alegerea parfumurilor potrivite.",
+    contentHtml: blogGridHtml,
+    jsonLdObj: blogHubJsonLd,
+  });
+
+  fs.writeFileSync(path.join(__dirname, "blog.html"), blogHubHtml, "utf-8");
+  sitemapUrls.push({
+    loc: `${DOMAIN}/blog`,
+    lastmod: TODAY,
+    changefreq: "daily",
+    priority: "0.9",
+  });
+
+  publishedBlogPosts.forEach((post) => {
+    const imgUrl = (post.imagine && post.imagine.url) || "";
+    const imgAlt = (post.imagine && post.imagine.alt) || post.titlu;
+    const imgTitle = (post.imagine && post.imagine.title) || post.titlu;
+    const autor = post.autor || "Echipa Beauty-Shop";
+    const dataPub = post.data_publicare || TODAY;
+    const dataMod = post.data_modificarii || dataPub;
+
+    const isOrg =
+      autor.toLowerCase().includes("beauty-shop") ||
+      autor.toLowerCase().includes("echipa");
+
+    const metaLineHtml = `<div class="article-meta-bar">De <strong>${escapeHtml(autor)}</strong> • Publicat: <time datetime="${escapeHtml(dataPub)}">${formatDateRo(dataPub)}</time> • Modificat: <time datetime="${escapeHtml(dataMod)}">${formatDateRo(dataMod)}</time></div>`;
+
+    const mainImageHtml = imgUrl
+      ? `<figure class="article-hero-figure"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(imgAlt)}" title="${escapeHtml(imgTitle)}" loading="eager"></figure>`
+      : "";
+
+    const videoHtml = renderVideoHtml(post.video_url, post.titlu);
+
+    const faqSectionHtml =
+      post.faq && post.faq.length
+        ? `\n        <h2>Întrebări frecvente</h2>\n        <div class="faq-list">\n` +
+          post.faq
+            .map(
+              (f) => `          <div class="faq-item">
+            <h3>${escapeHtml(f.q)}</h3>
+            <p>${escapeHtml(f.a)}</p>
+          </div>`,
+            )
+            .join("\n") +
+          "\n        </div>"
+        : "";
+
+    const postContentHtml = `      <article class="seo-article">
+        ${mainImageHtml}
+        <div class="article-intro">
+          ${post.intro || ""}
+        </div>
+
+        ${videoHtml}
+
+        ${post.continut_html || ""}
+        ${faqSectionHtml}
+
+        <div class="article-category-nav">
+          <p>Descoperă și alte ghiduri practice sau selecția noastră completă de produse testate:</p>
+          <a href="blog.html" class="guide-link">&larr; Înapoi la toate articolele din Blog</a>
+        </div>
+      </article>`;
+
+    const blogPostingSchema = {
+      "@type": "BlogPosting",
+      headline: post.titlu,
+      description: post.meta_description,
+      datePublished: dataPub,
+      dateModified: dataMod,
+      author: {
+        "@type": isOrg ? "Organization" : "Person",
+        name: autor,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Beauty-Shop",
+        url: DOMAIN,
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${DOMAIN}/${post.slug}`,
+      },
+    };
+    if (imgUrl) {
+      blogPostingSchema.image = `${DOMAIN}/${imgUrl.replace(/^\/+/, "")}`;
+    }
+
+    const graph = [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Acasă",
+            item: `${DOMAIN}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${DOMAIN}/blog`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.titlu,
+            item: `${DOMAIN}/${post.slug}`,
+          },
+        ],
+      },
+      blogPostingSchema,
+    ];
+
+    if (post.faq && post.faq.length) {
+      graph.push({
+        "@type": "FAQPage",
+        mainEntity: post.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      });
+    }
+
+    const postHtml = renderLayout({
+      title: post.titlu,
+      metaDescription: post.meta_description,
+      canonicalPath: `/${post.slug}`,
+      breadcrumbHtml: `<a href="index.html">Acasă</a> / <a href="blog.html">Blog</a> / ${escapeHtml(post.titlu)}`,
+      h1: post.titlu,
+      lead: post.meta_description,
+      metaLineHtml,
+      contentHtml: postContentHtml,
+      jsonLdObj: { "@context": "https://schema.org", "@graph": graph },
+    });
+
+    fs.writeFileSync(
+      path.join(__dirname, `${post.slug}.html`),
+      postHtml,
+      "utf-8",
+    );
+    sitemapUrls.push({
+      loc: `${DOMAIN}/${post.slug}`,
+      lastmod: dataMod,
+      changefreq: "monthly",
+      priority: "0.8",
+    });
+  });
+
+  // 4. Adaugă paginile statice fixe în sitemap.xml
   sitemapUrls.push(
     {
       loc: `${DOMAIN}/ghiduri-comparatii`,
@@ -783,7 +1048,7 @@ ${faqHtml}
 
   fs.writeFileSync(path.join(__dirname, "sitemap.xml"), sitemapXml, "utf-8");
   console.log(
-    `Build finalizat cu succes: ${CATEGORY_PAGES.length} pagini de categorii, ${articole.length} articole SEO si sitemap.xml (${sitemapUrls.length} URL-uri).`,
+    `Build finalizat (${TODAY}): ${CATEGORY_PAGES.length} categorii, ${articole.length} recenzii, ${publishedBlogPosts.length} articole blog publicate (${allBlogPosts.length - publishedBlogPosts.length} programate) și sitemap.xml (${sitemapUrls.length} URL-uri).`,
   );
 }
 
