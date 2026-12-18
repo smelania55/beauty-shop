@@ -1346,7 +1346,7 @@
     "produs_id": "6",
     "slug": "cerave-sa-gel-curatare-catifelare-ten-uscat-pareri",
     "titlu": "CeraVe SA Gel de curățare și catifelare păreri: cum netezește pielea aspră și uscată?",
-   "meta_description": "Piele aspră sau cu textură neuniformă? CeraVe SA Gel cu acid salicilic și ceramide netezește blând chiar și tenul uscat. Află cum acționează și vezi prețul!",
+    "meta_description": "Piele aspră sau cu textură neuniformă? CeraVe SA Gel cu acid salicilic și ceramide netezește blând chiar și tenul uscat. Află cum acționează și vezi prețul!",
     "autor": "Echipa Beauty-Shop",
     "data_publicare": "2026-12-22",
     "data_actualizare": "2026-12-22",
@@ -1430,6 +1430,35 @@
         "q": "În ce anotimp se potrivește cel mai bine?",
         "a": "Strălucește spectaculos toamna, iarna și primăvara, precum și în serile răcoroase de vară."
       }
+    ]
+  },
+  {
+    "produs_id": "62",
+    "slug": "gerovital-h3-derma-sun-expert-crema-fata-spf50-tenta-naturala-pareri",
+    "titlu": "Gerovital H3 Derma+ Sun Expert cremă pentru față SPF 50 tentă naturală păreri",
+    "meta_description": "Vrei protecție SPF 50 și ten uniform într-un singur pas? Descoperă Gerovital H3 Derma+ Sun Expert cu tentă naturală: ingrediente, păreri și cel mai bun preț!",
+    "autor": "Echipa Beauty-Shop",
+    "data_publicare": "2026-12-18",
+    "data_actualizare": "2026-12-18",
+    "link_afiliat": "https://event.2performant.com/events/click?ad_type=quicklink&aff_code=8dc35e78d&unique=1dfbc028f&redirect_to=https%253A%252F%252Fwww.farmec.ro%252Fcrema-pentru-fata-spf-50-tenta-naturala-sun-expert-1083",
+    "link_categorie_afiliat": "https://event.2performant.com/events/click?ad_type=quicklink&aff_code=8dc35e78d&unique=1dfbc028f&redirect_to=https%253A%252F%252Fwww.farmec.ro%252Fmasculin%252Fnevoi-ten",
+    "text_buton_categorie": "Vezi toată gama de îngrijire a tenului",
+    "rating": "4.8",
+    "imagine": {
+      "url": "images/produse/crema-fata-spf50-tenta-naturala-gerovital-h3-derma-sun-expert-tub.webp",
+      "alt": "Gerovital H3 Derma+ Sun Expert cremă pentru față SPF 50 tentă naturală",
+      "title": "Gerovital H3 Derma+ Sun Expert SPF 50 tentă naturală – Recenzie"
+    },
+    "intro": "<p><strong>Gerovital H3 Derma+ Sun Expert cremă pentru față SPF 50 cu tentă naturală este o opțiune practică 2 în 1 pentru protecție solară ridicată și uniformizarea discretă a nuanței tenului.</strong> Formula sa combină filtre UVA/UVB cu ingrediente de îngrijire menite să prevină îmbătrânirea prematură și apariția petelor pigmentare.</p><p>În această recenzie analizăm cum se așază pe piele, cui i se potrivește și cum o integrezi corect în rutina zilnică alături de produsele din categoria <a href=\"protectie-solara-spf.html\">protecție solară SPF</a>.</p>",
+    "continut_html": "<h2>Ce beneficii oferă formula Sun Expert SPF 50 cu tentă naturală</h2><ul><li><strong>Protecție solară foarte ridicată (SPF 50):</strong> apără pielea împotriva radiațiilor UVB responsabile de arsuri solare și a razelor UVA implicate în îmbătrânirea prematură.</li><li><strong>Tentă naturală discretă:</strong> estompează ușor imperfecțiunile și roșeața fără efectul de mască al unui fond de ten încărcat.</li><li><strong>Îngrijire adaptată rutinei zilnice:</strong> ajută la menținerea hidratării și a confortului pielii pe parcursul zilei, reducând senzația de ten uscat.</li></ul><h2>De ce merită să folosești SPF cu tentă naturală în fiecare zi</h2><p>Ghidurile de îngrijire dermatologică recomandă aplicarea zilnică a unei creme cu spectru larg și SPF 30 sau mai mare pentru a reduce riscul de fotoîmbătrânire și discromii. Varianta cu tentă naturală din gama Gerovital H3 Derma+ Sun Expert simplifică rutina de dimineață, fiind ideală atât pentru femei, cât și pentru bărbați care vor protecție eficientă fără urme albe inestetice. O poți combina ușor cu un ser lejer din categoria <a href=\"hidratare-seruri.html\">creme și seruri active</a>.</p><h2>Cum se aplică corect</h2><p>Aplică generos și uniform pe tenul curățat în prealabil cu un produs blând din gama <a href=\"curatare-ten.html\">curățare și demachiere</a>, cu aproximativ 15–20 de minute înainte de expunerea la soare. Reaplică produsul după transpirație intensă, ștergere cu prosopul sau expunere prelungită.</p>",
+    "pro": [
+      "Asigură protecție SPF 50 și uniformizează discret aspectul tenului într-un singur pas.",
+      "Nu lasă urme albe pe piele datorită tentei naturale.",
+      "Potrivită pentru rutina zilnică, cu raport bun calitate–preț."
+    ],
+    "contra": [
+      "Tenta naturală este unică și nu oferă acoperirea mare a unui fond de ten clasic.",
+      "Necesită reaplicare la câteva ore în cazul expunerii directe și prelungite la soare."
     ]
   }
 ]
