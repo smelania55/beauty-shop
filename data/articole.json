@@ -1442,7 +1442,7 @@
     "data_actualizare": "2026-12-18",
     "link_afiliat": "https://event.2performant.com/events/click?ad_type=quicklink&aff_code=8dc35e78d&unique=1dfbc028f&redirect_to=https%253A%252F%252Fwww.farmec.ro%252Fcrema-pentru-fata-spf-50-tenta-naturala-sun-expert-1083",
     "link_categorie_afiliat": "https://event.2performant.com/events/click?ad_type=quicklink&aff_code=8dc35e78d&unique=1dfbc028f&redirect_to=https%253A%252F%252Fwww.farmec.ro%252Fmasculin%252Fnevoi-ten",
-    "text_buton_categorie": "Vezi toată gama de îngrijire a tenului",
+    "text_buton_categorie": "Vezi toată gama de îngrijire a tenului pe Farmec",
     "rating": "4.8",
     "imagine": {
       "url": "images/produse/crema-fata-spf50-tenta-naturala-gerovital-h3-derma-sun-expert-tub.webp",
@@ -1459,6 +1459,32 @@
     "contra": [
       "Tenta naturală este unică și nu oferă acoperirea mare a unui fond de ten clasic.",
       "Necesită reaplicare la câteva ore în cazul expunerii directe și prelungite la soare."
+    ],
+    "faq": [
+      {
+        "q": "Este potrivită pentru toate tipurile de ten?",
+        "a": "Da, formula este testată dermatologic și este potrivită pentru tenul normal, mixt și sensibil."
+      },
+      {
+        "q": "Poate fi folosită sub machiaj?",
+        "a": "Da, poate fi aplicată ca bază înainte de machiaj sau singură pentru un aspect natural."
+      },
+      {
+        "q": "Cât de des trebuie reaplicată crema SPF 50?",
+        "a": "Se recomandă reaplicarea la fiecare 2 ore sau după transpirație intensă, ștergere cu prosopul sau expunere prelungită la soare."
+      },
+      {
+        "q": "Cui i se potrivește crema pentru față Gerovital H3 Derma+ Sun Expert SPF 50 cu tentă naturală?",
+        "a": "Este potrivită pentru persoanele care vor protecție solară foarte ridicată (SPF 50) și uniformizarea discretă a nuanței tenului într-un singur pas, inclusiv pentru cei care nu vor urme albe pe piele."
+      },
+      {
+        "q": "Poate înlocui fondul de ten în rutina de zi cu zi?",
+        "a": "Pentru un look natural de zi cu zi, da — tenta naturală estompează ușor roșeața și micile imperfecțiuni. Nu oferă însă acoperirea mare a unui fond de ten clasic."
+      },
+      {
+        "q": "Cum se aplică și cât de des trebuie reaplicată?",
+        "a": "Aplică un strat uniform pe tenul curățat cu 15–20 de minute înainte de expunerea la soare și reaplică la câteva ore, mai ales după transpirație intensă sau ștergerea feței cu prosopul."
+      }
     ]
   }
 ]
