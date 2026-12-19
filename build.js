@@ -334,7 +334,7 @@ const CATEGORY_PAGES = [
     name: "Machiaj",
     title: "Machiaj – Fonduri de Ten, Rimeluri și Rujuri Clasice",
     metaDesc:
-      "Descoperă cele mai populare produse de machiaj evergreen: fonduri de ten rezistente, rimeluri pentru volum și rujuri.",
+      "Descoperă cele mai populare produse de machiaj: fonduri de ten rezistente, rimeluri pentru volum și rujuri.",
     lead: "Produse iconice de machiaj care oferă rezistență, acoperire naturală și rezultate sigure zi de zi.",
     filter: (p) => p.categorie === "machiaj",
     limit: 4,
@@ -482,10 +482,10 @@ const CATEGORY_PAGES = [
   {
     file: "recomandari.html",
     cleanPath: "/recomandari",
-    name: "Recomandări de top (Selecție Evergreen)",
-    title: "Recomandări de Top – Cele Mai Căutate Produse Cosmetice Evergreen",
+    name: "Recomandări de top",
+    title: "Recomandări de Top – Cele Mai Căutate Produse Cosmetice",
     metaDesc:
-      "Selecția completă cu cele mai apreciate produse evergreen din îngrijirea tenului, machiaj, parfumuri și îngrijirea părului.",
+      "Selecția completă cu cele mai apreciate produse cosmetice de îngrijire a tenului, machiaj, parfumuri și îngrijire a părului.",
     lead: "Produsele cu cele mai bune recenzii și cea mai mare recurență, pe care te poți baza în orice sezon.",
     filter: (p) => p.top_bestseller.toLowerCase() === "da",
   },
@@ -557,7 +557,7 @@ function build() {
         </a>`,
           )
           .join("\n") +
-        '\n      </div>\n      <div class="section-header-left"><h2>Produse vedetă</h2><p>Cele mai apreciate alegeri evergreen</p></div>\n';
+        '\n      </div>\n      <div class="section-header-left"><h2>Produse vedetă</h2><p>Cele mai apreciate alegeri</p></div>\n';
     }
 
     const productsGridHtml =
@@ -701,7 +701,7 @@ function build() {
 
         <div class="cta-box">
           <div class="cta-box-info">
-            <span class="product-tag" style="margin-bottom: 6px;">${escapeHtml(prod.tag || "Recomandare Evergreen")}</span>
+            <span class="product-tag" style="margin-bottom: 6px;">${escapeHtml(prod.tag || "Recomandare")}</span>
             <h3>${escapeHtml(prodName)}</h3>
             <p>Verifică disponibilitatea, prețul actualizat sau explorează alternativele din aceeași gamă.</p>
           </div>
