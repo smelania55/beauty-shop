@@ -53,6 +53,45 @@ function loadMarkdownBlogPosts(dirPath) {
   });
 }
 
+// Încarcă recenziile de produse în format .md din data/articole-md/
+function loadMarkdownArticles(dirPath) {
+  if (!fs.existsSync(dirPath)) return [];
+  const files = fs.readdirSync(dirPath).filter((f) => f.endsWith(".md"));
+
+  return files.map((file) => {
+    const raw = fs.readFileSync(path.join(dirPath, file), "utf-8");
+    const { data, content } = matter(raw);
+    const slug = data.slug || file.replace(/\.md$/, "");
+
+    return {
+      slug,
+      produs_id: data.produs_id !== undefined ? String(data.produs_id) : "",
+      titlu: data.titlu || data.title || slug,
+      meta_description: data.meta_description || data.description || "",
+      autor: data.autor || "Echipa Beauty-Shop",
+      data_publicare: data.data_publicare || TODAY,
+      data_actualizare: data.data_actualizare || data.data_publicare || TODAY,
+      rating: data.rating || "4.8",
+      video_url: data.video_url || "",
+      link_afiliat: data.link_afiliat || "",
+      link_categorie_afiliat: data.link_categorie_afiliat || "",
+      text_buton_categorie:
+        data.text_buton_categorie || "Vezi toată gama în magazin",
+      imagine: data.imagine || {
+        url: data.imagine_url || "",
+        alt: data.imagine_alt || data.titlu || slug,
+        title: data.imagine_title || data.titlu || slug,
+      },
+      intro: data.intro || "",
+      continut_html: marked.parse(content),
+      pro: data.pro || [],
+      contra: data.contra || [],
+      verdict: data.verdict || "",
+      faq: data.faq || [],
+    };
+  });
+}
+
 // Parse semicolon-separated CSV safely
 function parseCSV(filePath) {
   const raw = fs.readFileSync(filePath, "utf-8").trim();
@@ -527,9 +566,17 @@ const CATEGORY_PAGES = [
 
 function build() {
   const produse = parseCSV(path.join(__dirname, "data", "produse.csv"));
-  const allArticole = JSON.parse(
-    fs.readFileSync(path.join(__dirname, "data", "articole.json"), "utf-8"),
+
+  // Încarcă recenziile atât din data/articole.json, cât și din data/articole-md/
+  const articoleFilePath = path.join(__dirname, "data", "articole.json");
+  let jsonArticole = [];
+  if (fs.existsSync(articoleFilePath)) {
+    jsonArticole = JSON.parse(fs.readFileSync(articoleFilePath, "utf-8"));
+  }
+  const mdArticole = loadMarkdownArticles(
+    path.join(__dirname, "data", "articole-md"),
   );
+  const allArticole = [...jsonArticole, ...mdArticole];
 
   // Filtrare programare și pentru recenziile de produse
   const articole = allArticole.filter((a) => {
@@ -537,6 +584,7 @@ function build() {
     return pubDate <= TODAY;
   });
 
+  // Încarcă articolele de blog atât din data/blog.json, cât și din data/blog-md/
   const blogFilePath = path.join(__dirname, "data", "blog.json");
   let jsonBlogPosts = [];
   if (fs.existsSync(blogFilePath)) {
@@ -669,7 +717,7 @@ function build() {
     });
   });
 
-  // 2. Generează toate articolele de recenzii din data/articole.json
+  // 2. Generează toate articolele de recenzii din data/articole.json + data/articole-md/
   articole.forEach((art) => {
     const prod = produseById[String(art.produs_id)] || {};
     const imgUrl = (art.imagine && art.imagine.url) || prod.imagine_url || "";
@@ -1101,7 +1149,7 @@ ${faqHtml}
 
   fs.writeFileSync(path.join(__dirname, "sitemap.xml"), sitemapXml, "utf-8");
   console.log(
-    `Build finalizat (${TODAY}): ${CATEGORY_PAGES.length} categorii, ${articole.length} recenzii, ${publishedBlogPosts.length} articole blog publicate (${allBlogPosts.length - publishedBlogPosts.length} programate) și sitemap.xml (${sitemapUrls.length} URL-uri).`,
+    `Build finalizat (${TODAY}): ${CATEGORY_PAGES.length} categorii, ${articole.length} recenzii (${mdArticole.length} din .md), ${publishedBlogPosts.length} articole blog publicate (${mdBlogPosts.length} din .md, ${allBlogPosts.length - publishedBlogPosts.length} programate) și sitemap.xml (${sitemapUrls.length} URL-uri).`,
   );
 }
 
