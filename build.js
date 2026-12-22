@@ -1,5 +1,7 @@
 const fs = require("fs");
 const path = require("path");
+const matter = require("gray-matter");
+const { marked } = require("marked");
 
 const DOMAIN = "https://www.beauty-shop.info";
 
@@ -18,6 +20,38 @@ function getTodayRo() {
 }
 
 const TODAY = getTodayRo();
+
+// Încarcă articolele de blog în format .md din data/blog-md/
+function loadMarkdownBlogPosts(dirPath) {
+  if (!fs.existsSync(dirPath)) return [];
+  const files = fs.readdirSync(dirPath).filter((f) => f.endsWith(".md"));
+
+  return files.map((file) => {
+    const raw = fs.readFileSync(path.join(dirPath, file), "utf-8");
+    const { data, content } = matter(raw);
+    const slug = data.slug || file.replace(/\.md$/, "");
+
+    return {
+      slug,
+      titlu: data.titlu || data.title || slug,
+      meta_description: data.meta_description || data.description || "",
+      rezumat: data.rezumat || data.meta_description || data.description || "",
+      categorie_blog: data.categorie_blog || "Ghid & Sfaturi",
+      autor: data.autor || "Echipa Beauty-Shop",
+      data_publicare: data.data_publicare || TODAY,
+      data_modificarii: data.data_modificarii || data.data_publicare || TODAY,
+      video_url: data.video_url || "",
+      imagine: data.imagine || {
+        url: data.imagine_url || "",
+        alt: data.imagine_alt || data.titlu || slug,
+        title: data.imagine_title || data.titlu || slug,
+      },
+      intro: data.intro || "",
+      continut_html: marked.parse(content),
+      faq: data.faq || [],
+    };
+  });
+}
 
 // Parse semicolon-separated CSV safely
 function parseCSV(filePath) {
@@ -504,10 +538,14 @@ function build() {
   });
 
   const blogFilePath = path.join(__dirname, "data", "blog.json");
-  let allBlogPosts = [];
+  let jsonBlogPosts = [];
   if (fs.existsSync(blogFilePath)) {
-    allBlogPosts = JSON.parse(fs.readFileSync(blogFilePath, "utf-8"));
+    jsonBlogPosts = JSON.parse(fs.readFileSync(blogFilePath, "utf-8"));
   }
+  const mdBlogPosts = loadMarkdownBlogPosts(
+    path.join(__dirname, "data", "blog-md"),
+  );
+  const allBlogPosts = [...jsonBlogPosts, ...mdBlogPosts];
 
   // Filtrare programare pentru articolele de blog (se publică doar cele cu data_publicare <= azi)
   const publishedBlogPosts = allBlogPosts
@@ -834,7 +872,7 @@ ${faqHtml}
     });
   });
 
-  // 3. Generează pagina blog.html și articolele de blog publicate din data/blog.json
+  // 3. Generează pagina blog.html și articolele de blog publicate din data/blog.json + data/blog-md/
   const blogGridHtml = publishedBlogPosts.length
     ? '      <div class="products-grid">\n' +
       publishedBlogPosts.map((post) => renderBlogCard(post)).join("\n") +
