@@ -170,7 +170,8 @@ function renderVideoHtml(videoUrl, title) {
 }
 
 function renderProductCard(prod, articlesBySlug) {
-  const hasArticle = prod.articol_slug && articlesBySlug[prod.articol_slug];
+  const art = prod.articol_slug && articlesBySlug[prod.articol_slug];
+  const hasArticle = Boolean(art);
   const articleHref = hasArticle ? `${prod.articol_slug}.html` : "";
 
   const imgHtml = prod.imagine_url
@@ -180,6 +181,18 @@ function renderProductCard(prod, articlesBySlug) {
   const titleHtml = hasArticle
     ? `<h3><a href="${articleHref}" class="product-title-link">${escapeHtml(prod.nume)}</a></h3>`
     : `<h3>${escapeHtml(prod.nume)}</h3>`;
+
+  // Blocul cu autorul, data publicării și data modificării (exact ca pe blog)
+  let metaHtml = "";
+  if (hasArticle) {
+    const autor = art.autor || "Echipa Beauty-Shop";
+    const dataPub = art.data_publicare || TODAY;
+    const dataMod = art.data_actualizare || dataPub;
+    metaHtml = `<p style="font-size: 0.82rem; color: #666; margin-top: 10px;">
+              De <strong>${escapeHtml(autor)}</strong><br>
+              Publicat: ${formatDateRo(dataPub)} • Actualizat: ${formatDateRo(dataMod)}
+            </p>`;
+  }
 
   const actionsHtml = hasArticle
     ? `<div class="product-actions">
@@ -194,6 +207,7 @@ function renderProductCard(prod, articlesBySlug) {
             <span class="product-tag">${escapeHtml(prod.tag)}</span>
             ${titleHtml}
             <p class="product-desc">${escapeHtml(prod.descriere_scurta)}</p>
+            ${metaHtml}
           </div>
           ${actionsHtml}
         </article>`;
