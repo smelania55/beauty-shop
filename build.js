@@ -169,6 +169,22 @@ function renderVideoHtml(videoUrl, title) {
       </div>`;
 }
 
+// Sortează produsele descrescător după data publicării articolului (cele mai noi primele; cele fără articol la final)
+function sortProductsByDateDesc(productsList, articlesBySlug) {
+  return [...productsList].sort((a, b) => {
+    const artA = a.articol_slug && articlesBySlug[a.articol_slug];
+    const artB = b.articol_slug && articlesBySlug[b.articol_slug];
+
+    const dateA = artA ? artA.data_publicare || "1970-01-01" : "1970-01-01";
+    const dateB = artB ? artB.data_publicare || "1970-01-01" : "1970-01-01";
+
+    if (dateB !== dateA) {
+      return dateB.localeCompare(dateA);
+    }
+    return 0;
+  });
+}
+
 function renderProductCard(prod, articlesBySlug) {
   const art = prod.articol_slug && articlesBySlug[prod.articol_slug];
   const hasArticle = Boolean(art);
@@ -641,7 +657,11 @@ function build() {
 
   // 1. Generează paginile de categorii și Recomandări de top
   CATEGORY_PAGES.forEach((cfg) => {
-    let matched = produse.filter(cfg.filter);
+    // Sortează produsele descrescător după data publicării articolului (cele mai noi primele)
+    let matched = sortProductsByDateDesc(
+      produse.filter(cfg.filter),
+      articlesBySlug,
+    );
     if (cfg.limit) matched = matched.slice(0, cfg.limit);
 
     let subcatsHtml = "";
