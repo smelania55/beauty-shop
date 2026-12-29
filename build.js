@@ -367,6 +367,12 @@ const CATEGORY_PAGES = [
         title: "Îngrijire Anti-Aging",
         desc: "Formule cu retinol, peptide și antioxidanți pentru fermitate.",
       },
+      {
+        href: "cosmetice-coreene.html",
+        icon: "🌸",
+        title: "Cosmetice coreene (K-Beauty)",
+        desc: "Esențe cu mucină de melc, SPF coreean, centella și rutine K-Beauty.",
+      },
     ],
   },
   {
@@ -430,6 +436,23 @@ const CATEGORY_PAGES = [
       "Produse anti-aging eficiente cu retinol, vitamina C și peptide pentru reducerea ridurilor fine și fermitate.",
     lead: "Formule concentrate cu ingrediente active recunoscute pentru stimularea colagenului, netezirea liniilor fine și redarea fermității pielii.",
     filter: (p) => p.subcategorie === "anti-aging",
+  },
+  {
+    file: "cosmetice-coreene.html",
+    cleanPath: "/cosmetice-coreene",
+    parent: {
+      name: "Îngrijirea tenului",
+      href: "ingrijirea-tenului.html",
+      cleanPath: "/ingrijirea-tenului",
+    },
+    name: "Cosmetice coreene (K-Beauty)",
+    title: "Cosmetice Coreene (K-Beauty) – Top Produse și Rutine",
+    metaDesc:
+      "Descoperă cele mai bune cosmetice coreene (K-Beauty): creme cu SPF 50+, esențe cu mucină de melc, centella și seruri pentru ten sensibil și luminos.",
+    lead: "Cele mai apreciate produse de îngrijire din Coreea de Sud: formule blânde, texturi lejere și ingrediente inovatoare pentru un ten hidratat și luminos.",
+    filter: (p) =>
+      p.subcategorie === "cosmetice-coreene" ||
+      (p.tag || "").toLowerCase().includes("k-beauty"),
   },
   {
     file: "machiaj.html",
